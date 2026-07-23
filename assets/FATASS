@@ -1,0 +1,2 @@
+$body = (Get-Content sample_input.json -Raw | ConvertFrom-Json)[0] | ConvertTo-Json -Depth 10
+Invoke-RestMethod -Method POST -Uri "http://localhost:8000/api/v1/resume/text" -ContentType "application/json" -Body $body
